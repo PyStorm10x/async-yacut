@@ -1,5 +1,6 @@
 import random
 import string
+from http import HTTPStatus
 
 import aiohttp
 from flask import current_app
@@ -21,7 +22,7 @@ def _headers():
 
 async def _json_response(response, context):
     data = await response.json()
-    if response.status >= 400:
+    if response.status >= HTTPStatus.BAD_REQUEST:
         raise DiskAPIError(data.get('message', context))
     return data
 
@@ -50,7 +51,7 @@ async def upload_files(files):
             async with session.put(
                 upload_link, data=file.stream.read()
             ) as response:
-                if response.status >= 400:
+                if response.status >= HTTPStatus.BAD_REQUEST:
                     raise DiskAPIError(f'Файл {file.filename} не загружен')
 
             async with session.get(

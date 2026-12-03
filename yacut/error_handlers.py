@@ -1,4 +1,7 @@
+from http import HTTPStatus
+
 from flask import render_template, request
+from jinja2.exceptions import TemplateNotFound
 from werkzeug.exceptions import HTTPException
 
 
@@ -11,5 +14,8 @@ def register_error_handlers(app):
         template = f'errors/{error.code}.html'
         try:
             return render_template(template), error.code
-        except Exception:
-            return render_template('errors/500.html'), 500
+        except TemplateNotFound:
+            return (
+                render_template('errors/500.html'),
+                HTTPStatus.INTERNAL_SERVER_ERROR,
+            )

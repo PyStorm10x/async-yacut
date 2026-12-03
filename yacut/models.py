@@ -4,16 +4,21 @@ from datetime import datetime
 
 from yacut import db
 
+MAX_SHORT_ID_ATTEMPTS = 100
+
 
 def get_unique_short_id():
     """Генерирует уникальный короткий идентификатор переменной длины
     из латинских букв обоих регистров и цифр."""
-    while True:
+    for _ in range(MAX_SHORT_ID_ATTEMPTS):
         short_id = ''.join(
             random.choices(string.ascii_letters + string.digits, k=6)
         )
-        if not URLMap.query.filter_by(short=short_id).first():
+        if URLMap.query.filter_by(short=short_id).first() is None:
             return short_id
+    raise RuntimeError(
+        'Не удалось сгенерировать уникальный короткий идентификатор'
+    )
 
 
 class URLMap(db.Model):

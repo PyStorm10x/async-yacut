@@ -1,4 +1,4 @@
-from flask import Blueprint, abort, flash, redirect, render_template, url_for
+from flask import Blueprint, flash, redirect, render_template, url_for
 
 from yacut.forms import FilesForm, URLMapForm
 from yacut.models import URLMap, get_unique_short_id
@@ -25,9 +25,7 @@ def index_view():
 
 @yacut_bp.route('/<string:short>')
 def redirect_view(short):
-    url_map = URLMap.get(short)
-    if url_map is None:
-        abort(404)
+    url_map = URLMap.query.filter_by(short=short).first_or_404()
     return redirect(url_map.original)
 
 
