@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="container my-5 px-4">
+  <h1 class="text-center"><span style="color:red">Ya</span>Cut</h1>
+  <p class="text-center my-4">
+    Создайте короткую ссылку автоматически или предложите свой вариант
+  </p>
+
+  <div class="container">
+    <div class="row my-3">
+      <div class="col-sm"></div>
+      <div class="col-sm">
+        {% for message in get_flashed_messages() %}
+          <p class="text-center text-danger">{{ message }}</p>
+        {% endfor %}
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          <div>
+            {% for error in form.original_link.errors %}
+              <p><span style="color:red">{{ error }}</span></p>
+            {% endfor %}
+            {{ form.original_link(class='form-control form-control-lg py-2 mb-3') }}
+          </div>
+          <div>
+            {% for error in form.custom_id.errors %}
+              <p><span style="color:red">{{ error }}</span></p>
+            {% endfor %}
+            {{ form.custom_id(class='form-control form-control-lg py-2 mb-3') }}
+          </div>
+          <input type="submit" class="btn btn-primary" value="Создать">
+        </form>
+      </div>
+      <div class="col-sm"></div>
+    </div>
+  </div>
+
+  {% if short_link %}
+    <h5 class="text-center">Ваша короткая ссылка:
+      <a href="{{ short_link }}">{{ short_link }}</a>
+    </h5>
+  {% endif %}
+</section>
+{% endblock %}

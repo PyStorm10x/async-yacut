@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}YaCut - загрузка файлов{% endblock %}
+
+{% block content %}
+<section class="container my-5 px-4">
+  <h1 class="text-center"><span style="color:red">Ya</span>Cut</h1>
+  <p class="text-center my-4">
+    Загрузите файлы на Яндекс Диск и получите короткие ссылки для скачивания
+  </p>
+
+  <div class="container">
+    {% for message in get_flashed_messages() %}
+      <p class="text-center text-danger">{{ message }}</p>
+    {% endfor %}
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {% for error in form.files.errors %}
+          <p><span style="color:red">{{ error }}</span></p>
+        {% endfor %}
+        {{ form.files(class='form-control') }}
+      </div>
+      <input type="submit" class="btn btn-primary" value="Загрузить">
+    </form>
+
+    {% if results %}
+      <table class="table table-hover mt-4">
+        <thead>
+          <tr>
+            <th scope="col">Имя файла</th>
+            <th scope="col">Короткая ссылка</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in results %}
+            <tr>
+              <td>{{ item.filename }}</td>
+              <td><a href="{{ item.short_link }}">{{ item.short_link }}</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
